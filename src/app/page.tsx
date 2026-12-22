@@ -67,7 +67,7 @@ export default function Home() {
           <ul className="space-y-4">
             <li className="flex justify-between items-center group">
               <span className="group-hover:text-cinnamon transition-colors">researching</span>
-              <span className="text-muted-foreground text-right">crowd anomaly detection</span>
+              <span className="text-muted-foreground text-right">Knowldge Distillation</span>
             </li>
             <li className="flex justify-between items-center group">
               <span className="group-hover:text-cinnamon transition-colors">reading</span>
