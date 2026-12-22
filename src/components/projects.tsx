@@ -1,159 +1,69 @@
-"use client";
+import { ArrowUpRight } from "lucide-react";
 
-import { useState } from "react";
-import { motion, AnimatePresence } from "framer-motion";
-import { ChevronDown, ExternalLink, Github } from "lucide-react";
-import Link from "next/link";
-import clsx from "clsx";
-
-// Placeholder data since exact details are to be provided
-const PROJECTS = [
-    {
-        id: "sahaayi",
-        title: "Sahaayi",
-        shortDescription: "A machine learning based assistive tool.",
-        fullDescription: "Sahaayi is an assistive technology project focused on making interactions more accessible using machine learning and NLP. Detail placeholders to be expanded upon provided info.",
-        tags: ["NLP", "Python", "Transformers"],
-        github: "#",
-        link: "#",
-    },
-    {
-        id: "asag",
-        title: "ASAG",
-        shortDescription: "Automated Short Answer Grading system.",
-        fullDescription: "An advanced NLP system designed to automatically evaluate and grade short text answers using semantic similarity and vector embeddings.",
-        tags: ["NLP", "LLMs", "Embeddings"],
-        github: "#",
-    },
-    {
-        id: "evaluator",
-        title: "Handwritten Answersheet Evaluator",
-        shortDescription: "CV-powered tool to parse and grade handwritten responses.",
-        fullDescription: "Combines Computer Vision (OCR) and NLP to digitize handwritten answers, align them with marking rubrics, and provide automated evaluations.",
-        tags: ["Computer Vision", "OCR", "Pytorch", "NLP"],
-        github: "#",
-    },
-    {
-        id: "aura",
-        title: "A.U.R.A Stress Visualizer",
-        shortDescription: "Application to analyze the emotional and mental state of users based on their textual input",
-        fullDescription: "Leverage advanced natural language processing (NLP) techniques to detect emotions, analyze sentiment, and generate contextually relevant advice, thereby offering a comprehensive and user-friendly tool for mental health support",
-        tags: ["FastAPI", "Pydantic", "Transformers"],
-        github: "#",
-    },
+const projects = [
+  {
+    repo: "Clinical-RAG",
+    title: "clinical RAG",
+    description: "finds similar cases among 30,000 clinical notes and uses them to generate a response to a patient’s complaint.",
+  },
+  {
+    repo: "Automated_Short_Answer_Grading",
+    title: "automated short answer grading",
+    description: "compares two ways to grade short answers by measuring how closely their meaning matches a reference answer.",
+  },
+  {
+    repo: "tailortex",
+    title: "TailorTeX",
+    description: "suggests edits to tailor a LaTeX resume to a job description. you can review each change and preview the PDF with the original formatting.",
+  },
+  {
+    repo: "State-Level-CPI-Rural-Urban-February-2024",
+    title: "rural and urban consumer prices",
+    description: "compares rural and urban consumer price indices by state for February 2024.",
+  },
+  {
+    repo: "Sahaayi",
+    title: "Sahaayi",
+    description: "makes learning materials more accessible by converting text and YouTube transcripts into Braille.",
+  },
+  {
+    repo: "Internship-Tracker-using-n8n-",
+    title: "internship tracker with n8n",
+    description: "uses Gemini to extract internship details from Telegram messages and logs them in Google Sheets through a self-hosted n8n workflow.",
+  },
 ];
 
 export function Projects() {
-    const [expandedId, setExpandedId] = useState<string | null>(null);
-
-    const toggleExpand = (id: string) => {
-        setExpandedId(expandedId === id ? null : id);
-    };
-
-    return (
-        <div className="flex flex-col gap-8">
-            <motion.div
-                initial={{ opacity: 0, y: 20 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true }}
-                transition={{ duration: 0.5 }}
-            >
-                <h2 className="text-3xl font-bold tracking-tight mb-2">Projects.</h2>
-                <p className="text-lg text-muted-foreground">
-                    A selection of my recent work in ML, NLP, and Computer Vision.
-                </p>
-            </motion.div>
-
-            <div className="grid grid-cols-1 md:grid-cols-2 gap-4 sm:gap-6 items-start">
-                {PROJECTS.map((project, idx) => {
-                    const isExpanded = expandedId === project.id;
-
-                    return (
-                        <motion.div
-                            key={project.id}
-                            initial={{ opacity: 0, y: 20 }}
-                            whileInView={{ opacity: 1, y: 0 }}
-                            viewport={{ once: true }}
-                            transition={{ duration: 0.5, delay: idx * 0.1 }}
-                            className="flex flex-col rounded-xl border border-border/50 bg-background overflow-hidden hover:border-border transition-colors group"
-                        >
-                            <div
-                                className="p-5 sm:p-6 cursor-pointer flex flex-col h-full"
-                                onClick={() => toggleExpand(project.id)}
-                            >
-                                <div className="flex justify-between items-start mb-4">
-                                    <h3 className="font-semibold text-lg tracking-tight group-hover:text-cinnamon dark:group-hover:text-tea-green transition-colors">
-                                        {project.title}
-                                    </h3>
-                                    <button
-                                        className="p-1 rounded-md hover:bg-muted text-muted-foreground transition-colors group-hover:text-cinnamon dark:group-hover:text-tea-green"
-                                        aria-label={isExpanded ? "Collapse details" : "Expand details"}
-                                    >
-                                        <ChevronDown className={clsx("h-4 w-4 transition-transform duration-200", isExpanded && "rotate-180")} />
-                                    </button>
-                                </div>
-
-                                <p className="text-sm text-muted-foreground mb-4 flex-grow">
-                                    {project.shortDescription}
-                                </p>
-
-                                <div className="flex flex-wrap gap-2 mt-auto">
-                                    {project.tags.map((tag) => (
-                                        <span
-                                            key={tag}
-                                            className="inline-flex items-center rounded-md bg-cinnamon/10 dark:bg-muted-teal/20 border border-cinnamon/20 dark:border-muted-teal/30 px-2 py-1 text-xs font-medium text-cinnamon dark:text-tea-green"
-                                        >
-                                            {tag}
-                                        </span>
-                                    ))}
-                                </div>
-                            </div>
-
-                            <AnimatePresence>
-                                {isExpanded && (
-                                    <motion.div
-                                        initial={{ height: 0, opacity: 0 }}
-                                        animate={{ height: "auto", opacity: 1 }}
-                                        exit={{ height: 0, opacity: 0 }}
-                                        transition={{ duration: 0.2 }}
-                                        className="overflow-hidden"
-                                    >
-                                        <div className="px-5 pb-5 sm:px-6 sm:pb-6 pt-0 border-t border-border/50 mt-2">
-                                            <p className="text-sm text-foreground/90 mt-4 leading-relaxed">
-                                                {project.fullDescription}
-                                            </p>
-                                            <div className="flex gap-4 mt-6">
-                                                {project.github && (
-                                                    <Link
-                                                        href={project.github}
-                                                        target="_blank"
-                                                        rel="noopener noreferrer"
-                                                        className="inline-flex items-center gap-2 text-sm font-medium text-muted-foreground hover:text-cinnamon dark:hover:text-tea-green transition-colors"
-                                                    >
-                                                        <Github className="h-4 w-4" />
-                                                        Source
-                                                    </Link>
-                                                )}
-                                                {project.link && (
-                                                    <Link
-                                                        href={project.link}
-                                                        target="_blank"
-                                                        rel="noopener noreferrer"
-                                                        className="inline-flex items-center gap-2 text-sm font-medium text-muted-foreground hover:text-cinnamon dark:hover:text-tea-green transition-colors"
-                                                    >
-                                                        <ExternalLink className="h-4 w-4" />
-                                                        Live Demo
-                                                    </Link>
-                                                )}
-                                            </div>
-                                        </div>
-                                    </motion.div>
-                                )}
-                            </AnimatePresence>
-                        </motion.div>
-                    );
-                })}
+  return (
+    <section className="mt-24 md:mt-32" aria-labelledby="projects">
+      <h2 id="projects" className="mb-6 font-mono text-lg font-semibold uppercase tracking-widest text-muted-foreground">
+        pinned projects
+      </h2>
+      <div className="divide-y divide-border border-y border-border">
+        {projects.map(({ repo, title, description }) => (
+          <details key={repo} className="group">
+            <summary className="flex cursor-pointer list-none items-center justify-between gap-6 py-8 [&::-webkit-details-marker]:hidden">
+              <span className="text-lg md:text-xl leading-relaxed opacity-80 font-dm">{title}</span>
+              <span aria-hidden="true" className="relative grid size-6 shrink-0 place-items-center rounded-full border border-border">
+                <span className="absolute h-px w-3 bg-current" />
+                <span className="absolute h-3 w-px bg-current group-open:hidden" />
+              </span>
+            </summary>
+            <div className="pb-6 pr-8">
+              <p className="text-lg md:text-xl leading-relaxed opacity-80 font-dm">{description}</p>
+              <a
+                href={`https://github.com/Lanaanvar/${repo}`}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="mt-4 inline-flex items-center gap-1 font-mono text-sm transition-colors hover:text-cinnamon dark:hover:text-muted-teal"
+              >
+                view on github<span className="sr-only"> for {title}</span>
+                <ArrowUpRight size={14} aria-hidden="true" />
+              </a>
             </div>
-        </div>
-    );
+          </details>
+        ))}
+      </div>
+    </section>
+  );
 }

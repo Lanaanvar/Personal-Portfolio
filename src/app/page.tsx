@@ -1,4 +1,4 @@
-import Link from "next/link";
+import { Projects } from "@/components/projects";
 
 const ArrowIcon = () => (
   <svg
@@ -22,8 +22,8 @@ export default function Home() {
       {/* Header Layout */}
       <header className="flex justify-between items-start font-mono text-sm md:text-base">
         <div>
-          <h1 className="font-semibold text-foreground tracking-tight">lana anvar</h1>
-          <p className="text-muted-foreground mt-1 opacity-80">machine learning engineer</p>
+          <h1 className="text-lg md:text-xl font-semibold text-foreground tracking-tight">lana anvar</h1>
+          <p className="text-lg md:text-xl text-muted-foreground mt-1 opacity-80">machine learning engineer</p>
         </div>
         <nav className="flex flex-col items-end gap-3 md:gap-4">
           <a
@@ -46,23 +46,24 @@ export default function Home() {
       </header>
 
       {/* Main Content Area */}
-      <main className="max-w-2xl mt-40 mb-auto">
+      <main className="w-full mt-40 mb-auto">
         <h2 className="text-4xl md:text-6xl font-medium tracking-tight mb-8">
-          hey, i'm lana.
+          hey, i&apos;m lana.
         </h2>
         <p className="text-lg md:text-2xl leading-relaxed text-muted-foreground mb-6 font-dm">
           learn. organize. build.
         </p>
-        <p className="text-lg md:text-xl leading-relaxed opacity-80 font-dm">
+        <p className="max-w-2xl text-lg md:text-xl leading-relaxed opacity-80 font-dm">
           {/* i'm a machine learning engineer with a passion for building intelligent systems. */}
-          i specialize in natural language processing and large language model deployment, but i'm always learning new things.
+          i specialize in natural language processing and large language model deployment, but i&apos;m always learning new things.
         </p>
+        <Projects />
       </main>
 
       {/* Footer & "Now" Layout */}
       <footer className="grid grid-cols-1 md:grid-cols-2 gap-12 mt-32 font-mono text-sm md:text-base">
-        <div className="border-t border-border pt-6">
-          <h3 className="text-muted-foreground mb-6 font-semibold uppercase tracking-widest text-xs">now</h3>
+        <div className="border-t border-border pt-6 text-lg md:text-lg">
+          <h3 className="text-muted-foreground mb-6 font-semibold uppercase tracking-widest">now</h3>
           <ul className="space-y-4">
             <li className="flex justify-between items-center group">
               <span className="group-hover:text-cinnamon transition-colors">researching</span>
@@ -70,7 +71,7 @@ export default function Home() {
             </li>
             <li className="flex justify-between items-center group">
               <span className="group-hover:text-cinnamon transition-colors">reading</span>
-              <span className="text-muted-foreground text-right">"Mother Mary Comes To Me"</span>
+              <span className="text-muted-foreground text-right">&quot;Mother Mary Comes To Me&quot;</span>
             </li>
             <li className="flex justify-between items-center group">
               <span className="group-hover:text-cinnamon transition-colors">location</span>
