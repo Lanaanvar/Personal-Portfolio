@@ -23,7 +23,7 @@ export default function Home() {
       <header className="flex justify-between items-start font-mono text-sm md:text-base">
         <div>
           <h1 className="text-lg md:text-xl font-semibold text-foreground tracking-tight">lana anvar</h1>
-          <p className="text-lg md:text-xl text-muted-foreground mt-1 opacity-80">machine learning engineer</p>
+          <p className="text-lg md:text-xl text-muted-foreground mt-1 opacity-80">Intern @ Bosch Global Software Technologies</p>
         </div>
         <nav className="flex flex-col items-end gap-3 md:gap-4">
           <a
@@ -67,11 +67,11 @@ export default function Home() {
           <ul className="space-y-4">
             <li className="flex justify-between items-center group">
               <span className="group-hover:text-cinnamon transition-colors">researching</span>
-              <span className="text-muted-foreground text-right">Knowldge Distillation</span>
+              <span className="text-muted-foreground text-right">Knowledge Distillation</span>
             </li>
             <li className="flex justify-between items-center group">
               <span className="group-hover:text-cinnamon transition-colors">reading</span>
-              <span className="text-muted-foreground text-right">&quot;Mother Mary Comes To Me&quot;</span>
+              <span className="text-muted-foreground text-right">&quot;Into The Blue&quot;</span>
             </li>
             <li className="flex justify-between items-center group">
               <span className="group-hover:text-cinnamon transition-colors">location</span>
